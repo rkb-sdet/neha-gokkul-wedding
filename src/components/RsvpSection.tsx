@@ -2,11 +2,12 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2, HeartHandshake, Loader2, Send } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { GoldDivider } from './RoyalOrnaments';
+import { COPY, type Language } from '../data/translations';
 
 // Apna Google Apps Script Web App URL yahan paste karo:
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw1c5Iyi-ef3VHbS2tvkGjodrKUQawDTTQp-cIulR7NLOIco1donPE_q4nBAGftEkHm9w/exec';
 
-export const RsvpSection = () => {
+export const RsvpSection = ({ language }: { language: Language }) => {
   const [name, setName] = useState('');
   const [attending, setAttending] = useState<'yes' | 'blessings'>('yes');
   const [guests, setGuests] = useState('2');
@@ -14,6 +15,7 @@ export const RsvpSection = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const copy = COPY[language].rsvp;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -47,7 +49,7 @@ export const RsvpSection = () => {
         colors: ['#8B1E3F', '#C59B27'],
       });
     } catch {
-      setError('Could not submit right now. Please try again in a moment.');
+      setError(copy.error);
     } finally {
       setSubmitting(false);
     }
@@ -58,10 +60,10 @@ export const RsvpSection = () => {
       <div className="rounded-3xl border-2 border-[#C59B27]/60 bg-[#FDF8F2] p-6 sm:p-10 text-center shadow-[0_16px_45px_rgba(94,17,40,0.10)]">
         <HeartHandshake className="mx-auto h-8 w-8 text-[#8B1E3F]" />
         <h2 className="font-royal mt-2 text-2xl sm:text-3xl font-bold text-[#5E1128]">
-          RSVP &amp; Blessings
+          {copy.title}
         </h2>
         <p className="font-serif-elegant mt-1 text-lg italic text-[#6B4A35]">
-          Your presence and blessings mean the world to us
+          {copy.subtitle}
         </p>
         <GoldDivider />
 
@@ -69,10 +71,10 @@ export const RsvpSection = () => {
           <div className="rounded-2xl border border-[#2D5A27]/30 bg-[#F7EFE4] p-6">
             <CheckCircle2 className="mx-auto h-10 w-10 text-[#2D5A27]" />
             <h3 className="font-serif-elegant mt-2 text-2xl font-bold text-[#5E1128]">
-              Thank You, {name}!
+              {copy.thankYou} {name}!
             </h3>
             <p className="mt-1 text-sm text-[#5C3D2E]">
-              Your response and warm wishes for Neha &amp; Gokkul have been recorded.
+              {copy.responseRecorded}
             </p>
             <button
               onClick={() => {
@@ -82,21 +84,21 @@ export const RsvpSection = () => {
               }}
               className="mt-4 text-xs font-semibold uppercase tracking-wider text-[#8B1E3F] underline"
             >
-              Send Another Response
+              {copy.anotherResponse}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 text-left">
             <div>
               <label className="block font-cinzel text-xs font-semibold uppercase tracking-wider text-[#5E1128]">
-                Your Full Name *
+                {copy.name}
               </label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., Rohit Sharma & Family"
+                placeholder={copy.namePlaceholder}
                 className="mt-1.5 w-full rounded-xl border border-[#C59B27]/50 bg-[#F7EFE4]/60 px-4 py-2.5 text-sm text-[#3B1822] outline-none focus:border-[#8B1E3F]"
               />
             </div>
@@ -104,33 +106,33 @@ export const RsvpSection = () => {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="block font-cinzel text-xs font-semibold uppercase tracking-wider text-[#5E1128]">
-                  Will You Join Us?
+                  {copy.attending}
                 </label>
                 <select
                   value={attending}
                   onChange={(e) => setAttending(e.target.value as 'yes' | 'blessings')}
                   className="mt-1.5 w-full rounded-xl border border-[#C59B27]/50 bg-[#F7EFE4]/60 px-3 py-2.5 text-sm text-[#3B1822] outline-none focus:border-[#8B1E3F]"
                 >
-                  <option value="yes">Joyfully Accepting</option>
-                  <option value="blessings">Sending Warm Blessings</option>
+                  <option value="yes">{copy.accept}</option>
+                  <option value="blessings">{copy.blessings}</option>
                 </select>
               </div>
 
               {attending === 'yes' && (
                 <div>
                   <label className="block font-cinzel text-xs font-semibold uppercase tracking-wider text-[#5E1128]">
-                    Number of Guests
+                    {copy.guestCount}
                   </label>
                   <select
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
                     className="mt-1.5 w-full rounded-xl border border-[#C59B27]/50 bg-[#F7EFE4]/60 px-3 py-2.5 text-sm text-[#3B1822] outline-none focus:border-[#8B1E3F]"
                   >
-                    <option value="1">1 Guest</option>
-                    <option value="2">2 Guests</option>
-                    <option value="3">3 Guests</option>
-                    <option value="4">4 Guests</option>
-                    <option value="5+">5+ Family Members</option>
+                    {copy.guests.map((label, index) => (
+                      <option key={label} value={index === 4 ? '5+' : String(index + 1)}>
+                        {label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               )}
@@ -138,19 +140,19 @@ export const RsvpSection = () => {
 
             <div>
               <label className="block font-cinzel text-xs font-semibold uppercase tracking-wider text-[#5E1128]">
-                Blessings for the Couple
+                {copy.coupleBlessings}
               </label>
               <textarea
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Write a heartfelt note for Neha & Gokkul..."
+                placeholder={copy.messagePlaceholder}
                 className="mt-1.5 w-full rounded-xl border border-[#C59B27]/50 bg-[#F7EFE4]/60 px-4 py-2.5 text-sm text-[#3B1822] outline-none focus:border-[#8B1E3F]"
               />
             </div>
 
             {error && (
-              <p className="text-xs font-medium text-red-700">{error}</p>
+              <p className="text-xs font-medium text-red-700">{error || copy.error}</p>
             )}
 
             <button
@@ -161,12 +163,12 @@ export const RsvpSection = () => {
               {submitting ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-[#F2DC94]" />
-                  Sending...
+                  {copy.sending}
                 </>
               ) : (
                 <>
                   <Send className="h-3.5 w-3.5 text-[#F2DC94]" />
-                  Send Blessings &amp; RSVP
+                  {copy.submit}
                 </>
               )}
             </button>

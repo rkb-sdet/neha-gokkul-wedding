@@ -28,6 +28,18 @@
   }
 }
 
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-hindi-royal {
+  font-family: 'Rozha One', serif;
+}
+
+.font-hindi-calligraphy {
+  font-family: 'Amita', cursive;
+}
+
 .font-royal {
   font-family: 'Cinzel Decorative', 'Cinzel', serif;
 }
@@ -38,6 +50,17 @@
 
 .font-serif-elegant {
   font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+[lang='hi'] .font-cinzel,
+[lang='hi'] .font-royal {
+  font-family: 'Rozha One', serif;
+  letter-spacing: 0;
+}
+
+[lang='hi'] .font-serif-elegant {
+  font-family: 'Amita', cursive;
+  letter-spacing: 0;
 }
 
 .gold-foil-text {

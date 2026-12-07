@@ -1,12 +1,19 @@
-import { useEffect, useRef, useState, type MouseEvent, type TouchEvent } from 'react';
+import { useEffect, useRef, type MouseEvent, type TouchEvent } from 'react';
 import { Calendar, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { COPY, type Language } from '../data/translations';
 
-export const ScratchDateCard = () => {
+interface ScratchDateCardProps {
+  isRevealed: boolean;
+  onReveal: () => void;
+  language: Language;
+}
+
+export const ScratchDateCard = ({ isRevealed, onReveal, language }: ScratchDateCardProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawingRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
-  const [isRevealed, setIsRevealed] = useState(false);
+  const copy = COPY[language].scratch;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -48,17 +55,11 @@ export const ScratchDateCard = () => {
     ctx.strokeRect(6, 6, rect.width - 12, rect.height - 12);
     ctx.setLineDash([]);
 
-    // Prompt Text on Foil
-    ctx.fillStyle = '#4A1222';
-    ctx.font = '600 13px "Cinzel", serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('✨ SCRATCH TO REVEAL THE DATE ✨', rect.width / 2, rect.height / 2);
   }, []);
 
   const triggerReveal = () => {
     if (isRevealed) return;
-    setIsRevealed(true);
+    onReveal();
     confetti({
       particleCount: 45,
       spread: 65,
@@ -75,7 +76,7 @@ export const ScratchDateCard = () => {
 
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let transparentPixels = 0;
-    const step = 32; // Sample every 8th pixel for fast performance
+    const step = 32;
     const totalSamples = Math.floor(imageData.length / step);
 
     for (let i = 3; i < imageData.length; i += step) {
@@ -156,7 +157,7 @@ export const ScratchDateCard = () => {
     <div className="mx-auto mt-8 max-w-md">
       <div className="mb-2 flex items-center justify-center gap-1.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8B1E3F]">
         <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
-        <span>Save The Auspicious Date</span>
+        <span>{copy.heading}</span>
         <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
       </div>
 
@@ -167,11 +168,11 @@ export const ScratchDateCard = () => {
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-[#F2DC94]" />
             <span className="font-cinzel text-xs sm:text-sm font-bold tracking-[0.18em] text-[#F2DC94]">
-              WEDNESDAY • 20 JANUARY 2027
+              {copy.weddingDate}
             </span>
           </div>
           <span className="mt-0.5 font-serif-elegant text-sm italic text-[#FDF8F2]/90">
-            Shubh Vivah • 10:00 AM Onwards
+            {copy.weddingLabel}
           </span>
         </div>
 
@@ -189,6 +190,11 @@ export const ScratchDateCard = () => {
             isRevealed ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
         />
+        {!isRevealed && (
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-3 text-center font-cinzel text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[#4A1222]">
+            {copy.prompt}
+          </span>
+        )}
       </div>
 
       {!isRevealed && (
@@ -197,7 +203,7 @@ export const ScratchDateCard = () => {
           onClick={triggerReveal}
           className="mt-2 text-[11px] font-medium tracking-wider text-[#7A5638] underline decoration-[#C59B27] underline-offset-4 hover:text-[#8B1E3F]"
         >
-          Rub the gold card above (or tap here to reveal)
+          {copy.hint}
         </button>
       )}
     </div>
