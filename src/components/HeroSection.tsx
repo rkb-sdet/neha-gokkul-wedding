@@ -13,7 +13,7 @@ interface TimeLeft {
   seconds: number;
 }
 
-export const HeroSection = ({ language }: { language: Language }) => {
+export const HeroSection = ({ language, isOpened }: { language: Language; isOpened: boolean }) => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isDateRevealed, setIsDateRevealed] = useState(false);
   const copy = COPY[language].hero;
@@ -173,6 +173,7 @@ export const HeroSection = ({ language }: { language: Language }) => {
           isRevealed={isDateRevealed}
           onReveal={() => setIsDateRevealed(true)}
           language={language}
+          invitationOpen={isOpened}
         />
 
         {/* Live Countdown (Locked/Blurred until Date is Scratched) */}

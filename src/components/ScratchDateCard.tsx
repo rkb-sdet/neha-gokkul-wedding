@@ -7,9 +7,11 @@ interface ScratchDateCardProps {
   isRevealed: boolean;
   onReveal: () => void;
   language: Language;
+  invitationOpen: boolean;
 }
 
-export const ScratchDateCard = ({ isRevealed, onReveal, language }: ScratchDateCardProps) => {
+export const ScratchDateCard = ({ isRevealed, onReveal, language, invitationOpen }: ScratchDateCardProps) => {
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawingRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
@@ -56,6 +58,43 @@ export const ScratchDateCard = ({ isRevealed, onReveal, language }: ScratchDateC
     ctx.setLineDash([]);
 
   }, []);
+
+  useEffect(() => {
+    if (!invitationOpen || isRevealed) return;
+
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    let scrollLocked = false;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || entry.boundingClientRect.top > window.innerHeight * 0.65) return;
+
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + entry.boundingClientRect.top - window.innerHeight * 0.28),
+          behavior: 'instant',
+        });
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+        scrollLocked = true;
+        observer.disconnect();
+      },
+      { rootMargin: '0px 0px -35% 0px', threshold: 0 },
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      if (scrollLocked) {
+        document.body.style.overflow = previousBodyOverflow;
+        document.documentElement.style.overflow = previousRootOverflow;
+      }
+    };
+  }, [invitationOpen, isRevealed]);
 
   const triggerReveal = () => {
     if (isRevealed) return;
@@ -154,7 +193,7 @@ export const ScratchDateCard = ({ isRevealed, onReveal, language }: ScratchDateC
   };
 
   return (
-    <div className="mx-auto mt-8 max-w-md">
+    <div ref={sectionRef} className="mx-auto mt-8 max-w-md">
       <div className="mb-2 flex items-center justify-center gap-1.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8B1E3F]">
         <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
         <span>{copy.heading}</span>

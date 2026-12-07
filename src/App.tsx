@@ -108,7 +108,7 @@ export function App() {
 
       {/* Main Invitation Content */}
       <main className="relative z-20">
-        <HeroSection language={language} />
+        <HeroSection language={language} isOpened={isOpened} />
         <EventsSection language={language} />
         <FamilySection language={language} />
         <RsvpSection language={language} />
