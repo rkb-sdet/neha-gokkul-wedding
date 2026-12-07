@@ -27,7 +27,7 @@ export const WEDDING_DATA = {
       brother: 'Budol Prakash Kabil Karthick (Kabil Karthick B P)',
       hometown: 'M.C. Palli, Krishnagiri, Tamil Nadu - 635120',
     },
-    weddingDateISO: '2027-01-20T10:00:00+05:30', // Live countdown target
+    weddingDateISO: '2027-01-20T05:00:00+05:30', // Live countdown target
   },
 
   venues: {
@@ -112,7 +112,7 @@ export const WEDDING_DATA = {
       subtitle: 'The Sacred Wedding Ceremony',
       date: '20 January 2027',
       day: 'Wednesday',
-      time: '10:00 AM',
+      time: '5:00 AM',
       venueId: 'krishnagiri',
       dressCode: 'Traditional Royal Silk & Ethnic',
     },

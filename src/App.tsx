@@ -11,6 +11,7 @@ import { COPY, type Language } from './data/translations';
 
 export function App() {
   const [isOpened, setIsOpened] = useState(false);
+  const [isDateRevealed, setIsDateRevealed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [language, setLanguage] = useState<Language>(() =>
     window.localStorage.getItem('wedding-language') === 'hi' ? 'hi' : 'en',
@@ -108,16 +109,25 @@ export function App() {
 
       {/* Main Invitation Content */}
       <main className="relative z-20">
-        <HeroSection language={language} isOpened={isOpened} />
-        <EventsSection language={language} />
-        <FamilySection language={language} />
-        <RsvpSection language={language} />
+        <HeroSection
+          language={language}
+          isDateRevealed={isDateRevealed}
+          onDateReveal={() => setIsDateRevealed(true)}
+        />
 
-        <footer className="pb-12 text-center px-4">
-          <GoldDivider className="my-4" />
-          <p className="font-royal text-xl font-bold text-[#8B1E3F]">Neha &amp; Gokkul</p>
-          <p className="font-serif-elegant mt-1 text-base italic text-[#6B4A35]">{copy.footer}</p>
-        </footer>
+        {isDateRevealed && (
+          <>
+            <EventsSection language={language} />
+            <FamilySection language={language} />
+            <RsvpSection language={language} />
+
+            <footer className="pb-12 text-center px-4">
+              <GoldDivider className="my-4" />
+              <p className="font-royal text-xl font-bold text-[#8B1E3F]">Neha &amp; Gokkul</p>
+              <p className="font-serif-elegant mt-1 text-base italic text-[#6B4A35]">{copy.footer}</p>
+            </footer>
+          </>
+        )}
       </main>
     </div>
   );

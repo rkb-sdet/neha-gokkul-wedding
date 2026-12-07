@@ -13,9 +13,14 @@ interface TimeLeft {
   seconds: number;
 }
 
-export const HeroSection = ({ language, isOpened }: { language: Language; isOpened: boolean }) => {
+interface HeroSectionProps {
+  language: Language;
+  isDateRevealed: boolean;
+  onDateReveal: () => void;
+}
+
+export const HeroSection = ({ language, isDateRevealed, onDateReveal }: HeroSectionProps) => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-  const [isDateRevealed, setIsDateRevealed] = useState(false);
   const copy = COPY[language].hero;
 
   useEffect(() => {
@@ -171,12 +176,12 @@ export const HeroSection = ({ language, isOpened }: { language: Language; isOpen
         {/* Interactive Scratch-to-Reveal Date Card */}
         <ScratchDateCard
           isRevealed={isDateRevealed}
-          onReveal={() => setIsDateRevealed(true)}
+          onReveal={onDateReveal}
           language={language}
-          invitationOpen={isOpened}
         />
 
-        {/* Live Countdown (Locked/Blurred until Date is Scratched) */}
+        {/* Live Countdown */}
+        {isDateRevealed && (
         <div className="mt-8">
           <p className="font-cinzel text-xs uppercase tracking-[0.24em] text-[#7A5638]">
             {copy.countdown}
@@ -218,6 +223,7 @@ export const HeroSection = ({ language, isOpened }: { language: Language; isOpen
             )}
           </div>
         </div>
+        )}
       </motion.div>
     </section>
   );
