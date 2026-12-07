@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Heart, Sparkles } from 'lucide-react';
+import { Heart, Sparkles } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { GoldDivider, JaimalaMandala } from './RoyalOrnaments';
+import { ScratchDateCard } from './ScratchDateCard';
 
 interface TimeLeft {
   days: number;
@@ -11,7 +12,7 @@ interface TimeLeft {
   seconds: number;
 }
 
-export const HeroSection: React.FC = () => {
+export const HeroSection = () => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
@@ -108,13 +109,8 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Save The Date Banner */}
-        <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#C59B27] bg-gradient-to-r from-[#8B1E3F] to-[#69132D] px-6 py-2.5 text-[#FDF8F2] shadow-md">
-          <Calendar className="h-4 w-4 text-[#F2DC94]" />
-          <span className="font-cinzel text-xs sm:text-sm font-semibold tracking-[0.18em]">
-            WEDDING DAY • WEDNESDAY, 20 JANUARY 2027
-          </span>
-        </div>
+        {/* Interactive Scratch-to-Reveal Date Card */}
+        <ScratchDateCard />
 
         {/* Live Countdown */}
         <div className="mt-8">
